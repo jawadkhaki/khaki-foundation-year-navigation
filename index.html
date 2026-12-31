@@ -108,12 +108,6 @@
         ? requestedYear
         : 2027;
     
-document.body.insertAdjacentHTML(
-  "afterbegin",
-  '<p style="font:12px Arial;color:red;">Referrer: ' +
-  (document.referrer || "EMPTY") +
-  '</p>'
-);
     const nav = document.getElementById("navigation");
 
     for (let year = 2001; year <= 2030; year++) {
