@@ -57,10 +57,16 @@
       color: #999;
     }
 
-    /* Narrow screens (phones): 5 years per row */
+     /* Narrow screens (phones): keep 10 per row, smaller text */
     @media (max-width: 500px) {
       .years {
-        grid-template-columns: repeat(5, 1fr);
+        column-gap: 2px;
+        row-gap: 4px;
+      }
+      a,
+      .inactive {
+        font-size: 11px;
+        line-height: 16px;
       }
     }
   </style>
