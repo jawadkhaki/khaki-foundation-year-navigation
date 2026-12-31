@@ -4,16 +4,23 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+
   <title>Khaki Foundation – Grants Navigation</title>
-<link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@700&display=swap" rel="stylesheet">
+
+  <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@700&display=swap" rel="stylesheet">
+
   <style>
-body {
-  font-family: 'PT Sans';
-  margin: 0;
-  padding: 0;
-  background: transparent;
-  overflow: hidden;
-}
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'PT Sans';
+      margin: 0;
+      padding: 0;
+      background: transparent;
+      overflow: hidden;
+    }
 
     .years {
       display: grid;
@@ -22,42 +29,41 @@ body {
       row-gap: 6px;
       text-align: center;
       align-items: center;
+      width: 100%;
     }
 
-a {
-  color: #007c99;
-  font-family: 'PT Sans';
-  font-size: 15px;
-  font-weight: 700;
-  text-decoration: underline;
-}
+    a,
+    .inactive {
+      font-family: 'PT Sans';
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 20px;
+    }
 
-a.current {
-  display: inline-block;
-  background-color: #006b55;
-  color: #ffffff;
-  font-family: 'PT Sans';
-font-size: 15px;
-font-weight: 700;
-  padding: 9px 12px;
-  border: 3px solid #003f32;
-  border-radius: 8px;
-  text-decoration: none;
-  box-shadow: 0 2px 5px rgba(0,0,0,0.3);
-}
+    a {
+      color: #007c99;
+      text-decoration: underline;
+    }
 
-.inactive {
-  color: #999;
-  font-family: 'PT Sans';
-  font-size: 17px;
-  font-weight: 700;
-}
-.years a,
-.years span {
-  font-family: 'PT Sans';
-  font-size: 15px;
-  font-weight: 700;
-}
+    .inactive {
+      color: #999;
+    }
+
+    a.current {
+      display: inline-block;
+      background-color: #006b55;
+      color: #ffffff;
+      font-family: 'PT Sans';
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 20px;
+      padding: 5px 12px;
+      border: 3px solid #003f32;
+      border-radius: 8px;
+      text-decoration: none;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+    }
+
     @media (max-width: 500px) {
       .years {
         grid-template-columns: repeat(5, 1fr);
@@ -67,35 +73,40 @@ font-weight: 700;
 </head>
 
 <body>
+
   <div class="years" id="navigation"></div>
 
   <script>
-const params = new URLSearchParams(window.location.search);
-let requestedYear = Number(params.get("year"));
+    const params = new URLSearchParams(window.location.search);
+    let requestedYear = Number(params.get("year"));
 
-// If no year is supplied, try to detect it from the page
-// containing this embedded navigation.
-if (!Number.isInteger(requestedYear) ||
-    requestedYear < 2001 ||
-    requestedYear > 2029) {
-  try {
-    const parentUrl = new URL(document.referrer);
-    const match = parentUrl.pathname.match(/\/grants\/(20\d{2})(?:\/|$)/i);
+    // If no year is supplied, try to detect it from the page
+    // containing this embedded navigation.
+    if (
+      !Number.isInteger(requestedYear) ||
+      requestedYear < 2001 ||
+      requestedYear > 2029
+    ) {
+      try {
+        const parentUrl = new URL(document.referrer);
+        const match = parentUrl.pathname.match(
+          /\/grants\/(20\d{2})(?:\/|$)/i
+        );
 
-    if (match) {
-      requestedYear = Number(match[1]);
+        if (match) {
+          requestedYear = Number(match[1]);
+        }
+      } catch (error) {
+        // No usable referring page.
+      }
     }
-  } catch (error) {
-    // No usable referring page.
-  }
-}
 
-const currentYear =
-  Number.isInteger(requestedYear) &&
-  requestedYear >= 2001 &&
-  requestedYear <= 2030
-    ? requestedYear
-    : 2027;
+    const currentYear =
+      Number.isInteger(requestedYear) &&
+      requestedYear >= 2001 &&
+      requestedYear <= 2030
+        ? requestedYear
+        : 2027;
 
     const nav = document.getElementById("navigation");
 
@@ -103,26 +114,33 @@ const currentYear =
       const item = document.createElement("div");
 
       if (year >= 2004 && year <= 2027) {
-       const link = document.createElement("a");
-link.href = "https://www.khakifoundation.com/grants/" + year;
-link.target = "_blank";
-link.rel = "noopener noreferrer";
-link.textContent = year;
+        const link = document.createElement("a");
+
+        link.href =
+          "https://www.khakifoundation.com/grants/" + year;
+
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = year;
 
         if (year === currentYear) {
           link.className = "current";
         }
 
         item.appendChild(link);
+
       } else {
         const span = document.createElement("span");
+
         span.className = "inactive";
         span.textContent = year;
+
         item.appendChild(span);
       }
 
       nav.appendChild(item);
     }
   </script>
+
 </body>
 </html>
