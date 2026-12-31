@@ -22,12 +22,13 @@
       align-items: center;
     }
 
-    a {
-      color: #007c99;
-      font-size: 16px;
-      font-weight: bold;
-      text-decoration: underline;
-    }
+a {
+  color: #007c99;
+  font-family: 'PT Sans', Arial, sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: underline;
+}
 
 a.current {
   display: inline-block;
@@ -42,11 +43,12 @@ a.current {
   box-shadow: 0 2px 5px rgba(0,0,0,0.3);
 }
 
-    .inactive {
-      color: #999;
-      font-size: 16px;
-      font-weight: bold;
-    }
+.inactive {
+  color: #999;
+  font-family: 'PT Sans', Arial, sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+}
 
     @media (max-width: 500px) {
       .years {
@@ -83,9 +85,9 @@ if (!Number.isInteger(requestedYear) ||
 const currentYear =
   Number.isInteger(requestedYear) &&
   requestedYear >= 2001 &&
-  requestedYear <= 2029
+  requestedYear <= 2030
     ? requestedYear
-    : 2026;
+    : 2027;
 
     const nav = document.getElementById("navigation");
 
