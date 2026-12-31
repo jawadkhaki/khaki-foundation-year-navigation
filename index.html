@@ -15,7 +15,7 @@
     }
 
     body {
-      font-family: 'PT Sans';
+      font-family: 'PT Sans', sans-serif;
       margin: 0;
       padding: 0;
       background: transparent;
@@ -34,7 +34,7 @@
 
     a,
     .inactive {
-      font-family: 'PT Sans';
+     font-family: 'PT Sans', sans-serif;
       font-size: 15px;
       font-weight: 700;
       line-height: 20px;
@@ -63,37 +63,9 @@
   <div class="years" id="navigation"></div>
 
   <script>
-    const params = new URLSearchParams(window.location.search);
-    let requestedYear = Number(params.get("year"));
+  
 
-    // If no year is supplied, try to detect it from the page
-    // containing this embedded igation.
-    if (
-      !Number.isInteger(requestedYear) ||
-      requestedYear < 2001 ||
-      requestedYear > 2030
-    ) {
-      try {
-        const parentUrl = new URL(document.referrer);
-        const match = parentUrl.pathname.match(
-          /\/grants\/(20\d{2})(?:\/|$)/i
-        );
-
-        if (match) {
-          requestedYear = Number(match[1]);
-        }
-      } catch (error) {
-        // No usable referring page.
-      }
-    }
-
-    const currentYear =
-      Number.isInteger(requestedYear) &&
-      requestedYear >= 2001 &&
-      requestedYear <= 2030
-        ? requestedYear
-        : 2027;
-    
+   
     const nav = document.getElementById("navigation");
 
     for (let year = 2001; year <= 2030; year++) {
