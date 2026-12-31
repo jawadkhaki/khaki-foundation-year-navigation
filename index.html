@@ -81,7 +81,7 @@
     let requestedYear = Number(params.get("year"));
 
     // If no year is supplied, try to detect it from the page
-    // containing this embedded navigation.
+    // containing this embedded igation.
     if (
       !Number.isInteger(requestedYear) ||
       requestedYear < 2001 ||
@@ -107,7 +107,13 @@
       requestedYear <= 2030
         ? requestedYear
         : 2027;
-
+    
+document.body.insertAdjacentHTML(
+  "afterbegin",
+  '<p style="font:12px Arial;color:red;">Referrer: ' +
+  (document.referrer || "EMPTY") +
+  '</p>'
+);
     const nav = document.getElementById("navigation");
 
     for (let year = 2001; year <= 2030; year++) {
