@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Khaki Foundation – Grants Navigation</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 8px 0;
+      background: transparent;
+    }
+
+    .years {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      column-gap: 8px;
+      row-gap: 14px;
+      text-align: center;
+      align-items: center;
+    }
+
+    a {
+      color: #007c99;
+      font-size: 16px;
+      font-weight: bold;
+      text-decoration: underline;
+    }
+
+    a.current {
+      color: #006b89;
+      text-decoration-thickness: 2px;
+    }
+
+    .inactive {
+      color: #999;
+      font-size: 16px;
+      font-weight: bold;
+    }
+
+    @media (max-width: 500px) {
+      .years {
+        grid-template-columns: repeat(5, 1fr);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="years" id="navigation"></div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const requestedYear = Number(params.get("year"));
+    const currentYear =
+      Number.isInteger(requestedYear) &&
+      requestedYear >= 2001 &&
+      requestedYear <= 2029
+        ? requestedYear
+        : 2026;
+
+    const nav = document.getElementById("navigation");
+
+    for (let year = 2001; year <= 2029; year++) {
+      const item = document.createElement("div");
+
+      if (year >= 2004 && year <= 2026) {
+        const link = document.createElement("a");
+        link.href = "https://www.khakifoundation.com/grants/" + year;
+        link.target = "_top";
+        link.textContent = year;
+
+        if (year === currentYear) {
+          link.className = "current";
+        }
+
+        item.appendChild(link);
+      } else {
+        const span = document.createElement("span");
+        span.className = "inactive";
+        span.textContent = year;
+        item.appendChild(span);
+      }
+
+      nav.appendChild(item);
+    }
+  </script>
+</body>
+</html>
