@@ -69,12 +69,6 @@
     const nav = document.getElementById("navigation");
     const test = document.createElement("p");
 
-try {
-  test.textContent = "Parent page: " + window.parent.location.href;
-} catch (error) {
-  test.textContent = "Parent page URL is blocked by browser security.";
-}
-
 document.body.prepend(test);
 
     for (let year = 2001; year <= 2030; year++) {
