@@ -60,14 +60,32 @@ a.current {
   <div class="years" id="navigation"></div>
 
   <script>
-    const params = new URLSearchParams(window.location.search);
-    const requestedYear = Number(params.get("year"));
-    const currentYear =
-      Number.isInteger(requestedYear) &&
-      requestedYear >= 2001 &&
-      requestedYear <= 2029
-        ? requestedYear
-        : 2026;
+const params = new URLSearchParams(window.location.search);
+let requestedYear = Number(params.get("year"));
+
+// If no year is supplied, try to detect it from the page
+// containing this embedded navigation.
+if (!Number.isInteger(requestedYear) ||
+    requestedYear < 2001 ||
+    requestedYear > 2029) {
+  try {
+    const parentUrl = new URL(document.referrer);
+    const match = parentUrl.pathname.match(/\/grants\/(20\d{2})(?:\/|$)/i);
+
+    if (match) {
+      requestedYear = Number(match[1]);
+    }
+  } catch (error) {
+    // No usable referring page.
+  }
+}
+
+const currentYear =
+  Number.isInteger(requestedYear) &&
+  requestedYear >= 2001 &&
+  requestedYear <= 2029
+    ? requestedYear
+    : 2026;
 
     const nav = document.getElementById("navigation");
 
