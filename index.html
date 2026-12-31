@@ -37,9 +37,10 @@
       width: 100%;
     }
 
-    /* Text style shared by clickable and inactive years */
+    /* Text style shared by all years */
     a,
-    .inactive {
+    .inactive,
+    .current {
       font-family: 'PT Sans', sans-serif;
       font-size: 15px;
       font-weight: 700;
@@ -55,6 +56,15 @@
     /* Years without a grants page: plain gray */
     .inactive {
       color: #999;
+    }
+
+    /* The year currently being viewed: white on teal */
+    .current {
+      display: inline-block;
+      padding: 0 6px;
+      border-radius: 4px;
+      background: #007c99;
+      color: #fff;
     }
 
     /* Narrow screens (phones): 5 years per row */
@@ -74,6 +84,10 @@
   <script>
     // ----- SETTINGS: edit these when adding new years -----
 
+    // Year to highlight. Leave as null to detect it from the page
+    // address, or type a year (e.g. 2015) if detection doesn't work.
+    const CURRENT_YEAR = null;
+
     // Range of years shown in the grid
     const FIRST_YEAR_SHOWN = 2001;
     const LAST_YEAR_SHOWN = 2030;
@@ -85,6 +99,35 @@
     // The year is added to the end of this address
     const BASE_URL = "https://www.khakifoundation.com/grants/";
 
+    // ----- FIND THE CURRENT YEAR -----
+
+    function detectYear() {
+      // Addresses that might contain "/grants/<year>"
+      const addresses = [window.location.href];
+
+      // If embedded, try the host page's address too.
+      // Browsers block this when the embed is on a different domain.
+      try {
+        addresses.push(window.parent.location.href);
+      } catch (error) {
+        // Blocked: carry on with the other addresses
+      }
+
+      // When embedded, the referrer is usually the host page.
+      // When not embedded, it is the previous page, so skip it.
+      if (window.parent !== window) {
+        addresses.push(document.referrer);
+      }
+
+      for (const address of addresses) {
+        const match = address.match(/\/grants\/(\d{4})/);
+        if (match) return Number(match[1]);
+      }
+      return null; // Not found: nothing is highlighted
+    }
+
+    const currentYear = CURRENT_YEAR || detectYear();
+
     // ----- BUILD THE NAVIGATION -----
 
     const nav = document.getElementById("navigation");
@@ -93,7 +136,14 @@
       // Each year gets its own grid cell
       const item = document.createElement("div");
 
-      if (year >= FIRST_ACTIVE_YEAR && year <= LAST_ACTIVE_YEAR) {
+      if (year === currentYear) {
+        // Current year: highlighted, not clickable
+        const span = document.createElement("span");
+        span.className = "current";
+        span.setAttribute("aria-current", "page"); // For screen readers
+        span.textContent = year;
+        item.appendChild(span);
+      } else if (year >= FIRST_ACTIVE_YEAR && year <= LAST_ACTIVE_YEAR) {
         // Active year: create a link to its grants page
         const link = document.createElement("a");
         link.href = BASE_URL + year;
